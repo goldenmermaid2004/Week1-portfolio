@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#16324a"/>
+    </linearGradient>
+    <linearGradient id="acc3" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#00d4ff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#00d4ff" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg3)"/>
+  <!-- sun & cloud -->
+  <circle cx="140" cy="90" r="34" fill="#ffd166" opacity="0.9"/>
+  <g fill="#e8f4ff" opacity="0.92">
+    <ellipse cx="205" cy="105" rx="52" ry="26"/>
+    <ellipse cx="245" cy="95" rx="38" ry="22"/>
+    <ellipse cx="170" cy="112" rx="34" ry="18"/>
+  </g>
+  <!-- chart frame -->
+  <g stroke="#3a5a7a" stroke-width="1">
+    <line x1="90" y1="150" x2="530" y2="150"/>
+    <line x1="90" y1="195" x2="530" y2="195"/>
+    <line x1="90" y1="240" x2="530" y2="240"/>
+    <line x1="90" y1="285" x2="530" y2="285"/>
+  </g>
+  <!-- forecast area -->
+  <path d="M90 265 L155 240 L220 250 L285 205 L350 215 L415 175 L480 185 L530 160 L530 285 L90 285 Z" fill="url(#acc3)"/>
+  <path d="M90 265 L155 240 L220 250 L285 205 L350 215 L415 175 L480 185 L530 160" stroke="#00d4ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- prediction (dashed) -->
+  <path d="M90 275 L155 262 L220 268 L285 236 L350 248 L415 215 L480 230 L530 210" stroke="#ff5c9d" stroke-width="2.5" fill="none" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <g fill="#00d4ff">
+    <circle cx="155" cy="240" r="4.5"/>
+    <circle cx="285" cy="205" r="4.5"/>
+    <circle cx="415" cy="175" r="4.5"/>
+    <circle cx="530" cy="160" r="4.5"/>
+  </g>
+  <!-- legend -->
+  <g font-family="monospace" font-size="12">
+    <line x1="380" y1="120" x2="404" y2="120" stroke="#00d4ff" stroke-width="3"/>
+    <text x="410" y="124" fill="#9fc8e8">ensemble ML</text>
+    <line x1="380" y1="138" x2="404" y2="138" stroke="#ff5c9d" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <text x="410" y="142" fill="#9fc8e8">traditional</text>
+  </g>
+  <text x="300" y="338" font-family="monospace" font-size="17" fill="#7fdcff" text-anchor="middle" font-weight="bold">NeuroWeather  AI Forecasting (+45%)</text>
+</svg>

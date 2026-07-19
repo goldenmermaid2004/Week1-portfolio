@@ -1,0 +1,205 @@
+/* ==========================================================================
+   responsive.css — Media queries (mobile-first adjustments)
+   Breakpoints:
+   - <= 1024px : small laptop / tablet landscape
+   - <= 820px  : tablet portrait (mobile nav kicks in)
+   - <= 560px  : phones
+   ========================================================================== */
+
+/* ---------- Tablet landscape / small laptop ---------- */
+@media (max-width: 1024px) {
+    .hero__inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: var(--space-md);
+    }
+
+    .hero__description {
+        margin-inline: auto;
+    }
+
+    .hero__cta,
+    .hero__stats {
+        justify-content: center;
+    }
+
+    .hero__visual {
+        order: -1;
+        margin-top: var(--space-md);
+    }
+
+    .code-card {
+        max-width: 400px;
+    }
+
+    .about__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ---------- Tablet portrait — mobile navigation ---------- */
+@media (max-width: 820px) {
+    /* Show burger, hide inline links */
+    .burger {
+        display: flex;
+    }
+
+    .nav-links {
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--space-sm);
+        background: color-mix(in srgb, var(--clr-bg) 92%, transparent);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+
+        /* hidden state */
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-14px);
+        transition: opacity var(--transition-med), transform var(--transition-med), visibility var(--transition-med);
+    }
+
+    .nav-links.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-link {
+        font-size: var(--fs-lg);
+        padding: 0.7rem 1.6rem;
+    }
+
+    /* Staggered entrance for menu items */
+    .nav-links li {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .nav-links.is-open li {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .nav-links.is-open li:nth-child(1) { transition-delay: 0.05s; }
+    .nav-links.is-open li:nth-child(2) { transition-delay: 0.1s; }
+    .nav-links.is-open li:nth-child(3) { transition-delay: 0.15s; }
+    .nav-links.is-open li:nth-child(4) { transition-delay: 0.2s; }
+    .nav-links.is-open li:nth-child(5) { transition-delay: 0.25s; }
+    .nav-links.is-open li:nth-child(6) { transition-delay: 0.3s; }
+
+    /* Prevent body scroll while menu is open (class added by JS) */
+    body.nav-open {
+        overflow: hidden;
+    }
+
+    .skills__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline {
+        padding-left: 1.6rem;
+    }
+
+    .timeline__marker {
+        left: -1.6rem;
+    }
+
+    .site-footer__inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 560px) {
+    :root {
+        --header-height: 62px;
+        --space-section: 4rem;
+    }
+
+    .hero__stats {
+        gap: var(--space-md);
+    }
+
+    .stat-number {
+        font-size: var(--fs-xl);
+    }
+
+    .about__cards {
+        grid-template-columns: 1fr;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .code-card {
+        max-width: 100%;
+    }
+
+    .code-card__body {
+        font-size: 0.72rem;
+        padding: 1rem;
+    }
+
+    .contact__form {
+        padding: var(--space-md);
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .hero__cta {
+        flex-direction: column;
+    }
+
+    .scroll-hint {
+        display: none;
+    }
+
+    .back-to-top {
+        width: 42px;
+        height: 42px;
+        bottom: 1rem;
+        right: 1rem;
+    }
+}
+
+/* ---------- Large screens: cap hero height ---------- */
+@media (min-width: 1600px) {
+    .hero {
+        min-height: 860px;
+    }
+}
+
+/* ---------- Print styles ---------- */
+@media print {
+    .site-header,
+    .bg-decor,
+    .scroll-progress,
+    .back-to-top,
+    .scroll-hint,
+    .burger,
+    .theme-toggle {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+        color: #000;
+    }
+}

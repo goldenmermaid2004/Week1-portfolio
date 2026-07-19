@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c5cff"/>
+      <stop offset="100%" stop-color="#00d4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="#131322"/>
+  <circle cx="200" cy="200" r="150" fill="url(#pbg)" opacity="0.15"/>
+  <circle cx="200" cy="155" r="62" fill="url(#pbg)" opacity="0.85"/>
+  <path d="M80 340 q0 -95 120 -95 t120 95" fill="url(#pbg)" opacity="0.85"/>
+  <text x="200" y="380" font-family="monospace" font-size="18" fill="#9d85ff" text-anchor="middle">Replace with profile.jpg</text>
+</svg>
